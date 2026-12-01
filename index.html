@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="掌眼 —— 一件关于翡翠鉴定的互动作品。以五件工具、六桩委托，练习真正的眼力。">
+<meta name="theme-color" content="#0B0E12">
+<title>掌眼 · 翡翠鉴定</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230B0E12'/><circle cx='50' cy='50' r='27' fill='none' stroke='%238FBFB0' stroke-width='9'/><circle cx='50' cy='50' r='12' fill='%230B0E12'/></svg>">
+</head>
+<body>
+
+<!-- 全局符号定义 -->
+<svg class="svg-defs" aria-hidden="true">
+  <defs>
+    <symbol id="ico-loupe" viewBox="0 0 24 24">
+      <circle cx="10.5" cy="10.5" r="6.4"/><path d="M15.3 15.3 21 21"/><path d="M8 10.5a2.5 2.5 0 0 1 2.5-2.5"/>
+    </symbol>
+    <symbol id="ico-uv" viewBox="0 0 24 24">
+      <path d="M12 2.6v3.2M4.7 5.6l2.3 2.3M19.3 5.6l-2.3 2.3M2.6 12h3.2M21.4 12h-3.2"/>
+      <path d="M9 13.4h6l-1 7.4h-4z"/><path d="M9.6 13.4V11a2.4 2.4 0 0 1 4.8 0v2.4"/>
+    </symbol>
+    <symbol id="ico-torch" viewBox="0 0 24 24">
+      <path d="M9 3h6v3.4l-1.2 2.2v11a1.8 1.8 0 0 1-3.6 0v-11L9 6.4z"/>
+      <path d="M9.6 9.4h4.8"/>
+    </symbol>
+    <symbol id="ico-scale" viewBox="0 0 24 24">
+      <path d="M4 9.5h16l-1.6 9.2H5.6z"/><path d="M8 9.5 12 4l4 5.5"/><path d="M9.5 14h5"/>
+    </symbol>
+    <symbol id="ico-sound" viewBox="0 0 24 24">
+      <path d="M4 9.6v4.8h3.4L13 19V5L7.4 9.6z"/>
+      <path d="M16.4 8.6a5 5 0 0 1 0 6.8M19 6a8.6 8.6 0 0 1 0 12"/>
+    </symbol>
+    <symbol id="ico-seal" viewBox="0 0 24 24">
+      <rect x="3.5" y="3.5" width="17" height="17" rx="2.4"/>
+      <path d="M7.5 8h4v8M14.5 8v8M14.5 8h3M14.5 12h2.4"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- ══════════════ 壹 · 扉页 ══════════════ -->
+<section id="screen-intro" class="screen is-active">
+  <div class="intro-inner">
+    <div class="intro-mark">
+      <div class="seal">
+        <span>掌</span><span>眼</span>
+      </div>
+      <div class="intro-words">
+        <h1 class="intro-title">掌眼</h1>
+        <p class="intro-sub">ZHǍNG YǍN &nbsp;·&nbsp; 翡翠鉴定</p>
+      </div>
+    </div>
+
+    <div class="intro-copy">
+      <p class="lead">「掌眼」是老北京玉器行里的一句话——<br>
+      替人看东西，替人拿主意。看走眼，是要赔的。</p>
+      <p class="body">这里没有图片墙，也没有年表。只有一间桌上的鉴定所、五件工具、六桩送上门的委托。
+      每一件的答案都藏在细节里：一道网纹、一点荧光、一个密度读数、一声余音。</p>
+      <p class="body dim">请以鉴定师的身份接手。<strong>判断可以由你来做，依据必须来自你亲手查验。</strong></p>
+    </div>
+
+    <div class="intro-actions">
+      <button id="btn-start" class="btn btn-primary">
+        <span>接手第一桩委托</span>
+        <svg viewBox="0 0 24 24" class="btn-arrow"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </button>
+      <button id="btn-brief" class="btn btn-ghost">怎么鉴定？</button>
+    </div>
+
+    <div class="intro-foot">
+      <span>六桩委托</span><i></i><span>五件工具</span><i></i><span>本作仅供教学演示，不构成任何鉴定结论</span>
+    </div>
+  </div>
+
+  <div class="intro-deco" aria-hidden="true">
+    <svg viewBox="0 0 600 600">
+      <defs>
+        <radialGradient id="introGrad" cx="38%" cy="30%" r="72%">
+          <stop offset="0%" stop-color="#A9D3C6" stop-opacity=".55"/>
+          <stop offset="45%" stop-color="#6E9C8F" stop-opacity=".30"/>
+          <stop offset="100%" stop-color="#2A4038" stop-opacity=".10"/>
+        </radialGradient>
+      </defs>
+      <circle cx="300" cy="300" r="232" fill="none" stroke="url(#introGrad)" stroke-width="74"/>
+      <circle cx="300" cy="300" r="232" fill="none" stroke="#CFDBD5" stroke-width="1" stroke-opacity=".14"/>
+      <circle cx="300" cy="300" r="269" fill="none" stroke="#CFDBD5" stroke-width="1" stroke-opacity=".08"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ══════════════ 贰 · 鉴定台 ══════════════ -->
+<main id="screen-desk" class="screen">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-cn">掌眼</span>
+      <span class="brand-en">JADE APPRAISAL</span>
+    </div>
+    <div class="topbar-mid">
+      <div class="progress-wrap">
+        <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+        <span id="case-counter" class="progress-label">壹 / 陆</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button id="btn-reset" class="btn-mini" title="重新开始">重来</button>
+    </div>
+  </header>
+
+  <div class="desk">
+    <!-- 左：案卷 -->
+    <nav class="rail" aria-label="案卷">
+      <p class="rail-head">案卷</p>
+      <ol id="case-rail" class="rail-list"></ol>
+      <p class="rail-foot">顺序随机<br>每局不同</p>
+    </nav>
+
+    <!-- 中：鉴定台 -->
+    <section class="stage" aria-label="鉴定工作台">
+      <div class="stage-head">
+        <p class="stage-eyebrow">
+          <span>委托</span>
+          <b id="case-index">壹</b>
+          <i>·</i>
+          <span id="case-state">待验</span>
+        </p>
+        <h2 id="case-name" class="case-name">—</h2>
+      </div>
+
+      <div class="plate" id="plate">
+        <span class="plate-corner tl" aria-hidden="true"></span>
+        <span class="plate-corner tr" aria-hidden="true"></span>
+        <span class="plate-corner bl" aria-hidden="true"></span>
+        <span class="plate-corner br" aria-hidden="true"></span>
+
+        <div class="specimen" id="specimen" tabindex="0" role="img" aria-label="待鉴定玉器">
+          <div class="specimen-svg" id="specimen-svg"></div>
+          <div class="fx fx-uv" id="fx-uv"></div>
+          <div class="fx fx-torch" id="fx-torch"></div>
+          <div class="loupe" id="loupe" aria-hidden="true">
+            <div class="loupe-inner" id="loupe-inner"></div>
+            <div class="loupe-cross"></div>
+            <div class="loupe-rim"></div>
+          </div>
+          <div class="torch-cursor" id="torch-cursor" aria-hidden="true"></div>
+          <div class="hit-hint" id="hit-hint">点按器身，听其声</div>
+        </div>
+
+        <p class="stage-hint" id="stage-hint">取一件工具，在器身上查验</p>
+        <div class="scalebar" aria-hidden="true"><i></i><span>10 mm</span></div>
+      </div>
+
+      <dl class="brief" id="case-brief">
+        <div><dt>来源</dt><dd id="brief-source">—</dd></div>
+        <div><dt>形制</dt><dd id="brief-shape">—</dd></div>
+        <div><dt>尺寸／质量</dt><dd id="brief-size">—</dd></div>
+        <div><dt>证明</dt><dd id="brief-cert">—</dd></div>
+        <div><dt>诉求</dt><dd id="brief-ask">—</dd></div>
+        <div><dt>自述</dt><dd id="brief-claim">—</dd></div>
+      </dl>
+    </section>
+
+    <!-- 右：查验记录 -->
+    <aside class="notes" id="notes" aria-label="查验记录">
+      <div class="notes-head">
+        <h3>查验记录</h3>
+        <span class="notes-count" id="clue-count">0 / 5</span>
+      </div>
+      <div class="verify-strip" id="verify-strip" aria-label="已用工具">
+        <span class="vchip" data-k="loupe" title="放大镜"><svg><use href="#ico-loupe"/></svg></span>
+        <span class="vchip" data-k="uv" title="紫外灯"><svg><use href="#ico-uv"/></svg></span>
+        <span class="vchip" data-k="torch" title="强光手电"><svg><use href="#ico-torch"/></svg></span>
+        <span class="vchip" data-k="scale" title="静水天平"><svg><use href="#ico-scale"/></svg></span>
+        <span class="vchip" data-k="sound" title="敲击听音"><svg><use href="#ico-sound"/></svg></span>
+      </div>
+      <div class="notes-body" id="clue-list">
+        <div class="notes-empty">
+          <div class="ne-seal" aria-hidden="true"><span>待</span><span>验</span></div>
+          <p>尚未查验</p>
+          <p class="dim">拿起任意一件工具，在器身上操作</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="toolbar">
+    <div class="toolbar-inner">
+      <div class="tools" id="tool-dock">
+        <button class="tool" data-tool="loupe">
+          <svg class="tool-ico"><use href="#ico-loupe"/></svg>
+          <span class="tool-name">放大镜</span>
+          <span class="tool-spec">10×</span>
+        </button>
+        <button class="tool" data-tool="uv">
+          <svg class="tool-ico"><use href="#ico-uv"/></svg>
+          <span class="tool-name">紫外灯</span>
+          <span class="tool-spec">365nm</span>
+        </button>
+        <button class="tool" data-tool="torch">
+          <svg class="tool-ico"><use href="#ico-torch"/></svg>
+          <span class="tool-name">强光手电</span>
+          <span class="tool-spec">看水头</span>
+        </button>
+        <button class="tool" data-tool="scale">
+          <svg class="tool-ico"><use href="#ico-scale"/></svg>
+          <span class="tool-name">静水天平</span>
+          <span class="tool-spec">密度</span>
+        </button>
+        <button class="tool" data-tool="sound">
+          <svg class="tool-ico"><use href="#ico-sound"/></svg>
+          <span class="tool-name">敲击听音</span>
+          <span class="tool-spec">辨韵</span>
+        </button>
+      </div>
+      <button id="btn-verdict" class="btn btn-verdict" disabled>
+        出具结论
+        <svg viewBox="0 0 24 24" class="btn-arrow"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </footer>
+</main>
+
+<!-- ══════════════ 叁 · 结业 ══════════════ -->
+<section id="screen-final" class="screen">
+  <div class="final-inner">
+    <p class="final-kicker">鉴定完毕</p>
+    <div class="final-rank" id="final-rank">—</div>
+    <p class="final-detail" id="final-detail">—</p>
+
+    <div class="final-stats">
+      <div><span id="stat-correct">0</span><small>判断正确</small></div>
+      <div><span id="stat-eye">—</span><small>眼力评价</small></div>
+      <div><span id="stat-tools">0</span><small>累计动用工具</small></div>
+    </div>
+
+    <div class="final-cards">
+      <h4>掌眼笔记</h4>
+      <div class="card-row" id="final-cards"></div>
+    </div>
+
+    <blockquote class="final-quote">
+      <p>玉，石之美有五德者。</p>
+      <cite>《说文解字》</cite>
+    </blockquote>
+
+    <div class="final-actions">
+      <button id="btn-again" class="btn btn-primary">再看一遍</button>
+      <button id="btn-credits" class="btn btn-ghost">资料与说明</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 结论弹层 ══════════════ -->
+<div class="modal" id="modal-verdict" role="dialog" aria-modal="true" aria-labelledby="verdict-heading">
+  <div class="modal-card">
+    <div class="modal-head">
+      <span class="modal-kicker" id="verdict-kicker">请出具结论</span>
+      <h3 id="verdict-heading">此物，你看作何物？</h3>
+    </div>
+    <div class="verdict-options" id="verdict-options"></div>
+    <div class="modal-foot">
+      <p class="modal-hint">判断一经提交不可更改。</p>
+      <button id="btn-verdict-cancel" class="btn-mini">再看看</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ 解析弹层 ══════════════ -->
+<div class="modal" id="modal-reveal" role="dialog" aria-modal="true" aria-labelledby="reveal-title">
+  <div class="modal-card modal-wide">
+    <div class="reveal-banner" id="reveal-banner">
+      <span class="reveal-mark" id="reveal-mark"></span>
+      <div>
+        <p class="reveal-verdict" id="reveal-verdict">—</p>
+        <h3 id="reveal-title">—</h3>
+      </div>
+    </div>
+    <div class="reveal-body" id="reveal-body"></div>
+    <div class="reveal-note" id="reveal-note"></div>
+    <div class="modal-foot">
+      <button id="btn-reveal-next" class="btn btn-primary">下一桩委托</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ 说明弹层 ══════════════ -->
+<div class="modal" id="modal-brief" role="dialog" aria-modal="true" aria-labelledby="howto-title">
+  <div class="modal-card modal-wide">
+    <div class="modal-head">
+      <span class="modal-kicker">使用说明</span>
+      <h3 id="howto-title">五件工具，各自看见什么</h3>
+    </div>
+    <div class="howto-grid" id="howto-grid"></div>
+    <div class="modal-foot">
+      <button id="btn-brief-close" class="btn btn-primary">知道了</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ 资料弹层 ══════════════ -->
+<div class="modal" id="modal-credits" role="dialog" aria-modal="true" aria-labelledby="credits-title">
+  <div class="modal-card modal-wide">
+    <div class="modal-head">
+      <span class="modal-kicker">资料与说明</span>
+      <h3 id="credits-title">依据、边界与致谢</h3>
+    </div>
+    <div class="credits-body" id="credits-body"></div>
+    <div class="modal-foot">
+      <button id="btn-credits-close" class="btn btn-primary">返回</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/art.js"></script>
+<script src="assets/js/audio.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
