@@ -47,36 +47,38 @@ const ART = (() => {
 
   /* ---- 器形定义 ----
      gradR：径向渐变的半径（相对 400×400 外框）。器形大小不同，
-     必须按器形标定，否则渐变永远走不到深色那一档，玉色就会发白。 */
+     必须按器形标定，否则渐变永远走不到深色那一档，玉色就会发白。
+     fit：图形在 400×400 画布里只占一半左右，按器形放大填充率，
+     否则容器再大，物件看着还是小。 */
   const SHAPES = {
     donut: () => ({
       outer: circlePath(200, 200, 112),
       hole: circlePath(200, 200, 33),
       spec: { cx: 158, cy: 150, rx: 66, ry: 52, rot: -24 },
-      gradR: 41
+      gradR: 41, fit: 1.36
     }),
     bangle: () => ({
       outer: ellipsePath(200, 200, 119, 111),
       hole: ellipsePath(200, 200, 85, 78),
       spec: { cx: 150, cy: 148, rx: 62, ry: 44, rot: -28 },
       tilt: -7,
-      gradR: 42
+      gradR: 42, fit: 1.26
     }),
     cabochon: () => ({
       outer: ellipsePath(200, 202, 103, 79),
       spec: { cx: 166, cy: 165, rx: 52, ry: 33, rot: -22 },
-      gradR: 38
+      gradR: 38, fit: 1.52
     }),
     pendant: () => ({
       outer: roundRect(134, 96, 132, 196, 15),
       hole: circlePath(200, 120, 5.4),
       spec: { cx: 170, cy: 150, rx: 40, ry: 62, rot: 8 },
-      gradR: 47
+      gradR: 47, fit: 1.3
     }),
     cicada: () => ({
       outer: CICADA,
       spec: { cx: 176, cy: 140, rx: 34, ry: 56, rot: -14 },
-      gradR: 44
+      gradR: 44, fit: 1.2
     })
   };
 
@@ -206,7 +208,7 @@ const ART = (() => {
     const sh = SHAPES[a.shape]();
     const R = rng(a.seed);
     const uid = c.id;
-    const scale = a.small ? 0.78 : 1;
+    const scale = (a.small ? 0.78 : 1) * (sh.fit || 1);
     const tilt = sh.tilt || 0;
 
     const clipD = sh.hole ? sh.outer + sh.hole : sh.outer;
@@ -251,9 +253,16 @@ const ART = (() => {
           <stop offset="66%"  stop-color="${edgeCol}" stop-opacity=".16"/>
           <stop offset="100%" stop-color="${edgeCol}" stop-opacity=".55"/>
         </linearGradient>
-        <filter id="soft"><feGaussianBlur stdDeviation="9"/></filter>
-        <filter id="soft2"><feGaussianBlur stdDeviation="4"/></filter>
-        <filter id="glow-${uid}"><feGaussianBlur stdDeviation="12"/></filter>
+        <!-- 滤镜作用区必须放宽：默认只有外框 120%，模糊会被裁成硬边方形 -->
+        <filter id="soft" x="-70%" y="-70%" width="240%" height="240%">
+          <feGaussianBlur stdDeviation="9"/>
+        </filter>
+        <filter id="soft2" x="-70%" y="-70%" width="240%" height="240%">
+          <feGaussianBlur stdDeviation="4"/>
+        </filter>
+        <filter id="glow-${uid}" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="12"/>
+        </filter>
         <filter id="grain-${uid}" x="0" y="0" width="100%" height="100%">
           <feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="2"
                         seed="${a.seed}" stitchTiles="stitch"/>
@@ -435,7 +444,9 @@ const ART = (() => {
           <stop offset="0%" stop-color="${a.hi}" stop-opacity=".5"/>
           <stop offset="100%" stop-color="${a.core}" stop-opacity=".45"/>
         </radialGradient>
-        <filter id="lbs"><feGaussianBlur stdDeviation="6"/></filter>
+        <filter id="lbs" x="-70%" y="-70%" width="240%" height="240%">
+          <feGaussianBlur stdDeviation="6"/>
+        </filter>
       </defs>
       ${g.join('')}
     </svg>`;

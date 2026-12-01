@@ -80,6 +80,26 @@
     $$('.screen').forEach(s => s.classList.toggle('is-active', s.id === id));
   }
 
+  /* 转场：幕布压下 → 换屏 → 幕布提起 */
+  let veiling = false;
+  function transitionTo(id, after) {
+    const veil = $('#veil');
+    if (!veil || veiling) return;
+    veiling = true;
+    veil.classList.remove('is-open');
+    veil.classList.add('is-cover');
+    setTimeout(() => {
+      showScreen(id);
+      try { if (after) after(); } catch (e) { /* 换屏出错也不能把幕布卡住 */ }
+      veil.classList.remove('is-cover');
+      veil.classList.add('is-open');
+      setTimeout(() => {
+        veil.classList.remove('is-open');
+        veiling = false;
+      }, 720);
+    }, 480);
+  }
+
   /* ══════════════ 弹层 ══════════════ */
   let lastFocus = null;
   function openModal(id) {
@@ -219,7 +239,16 @@
       el.specimen.classList.add('is-uv');
       recordTool('uv');
     }
-    if (key === 'torch') el.specimen.classList.add('is-torch');
+    if (key === 'torch') {
+      // 先把光斑摆在器身正中，第一次移动前不会出现在奇怪的位置
+      const box = el.specimen.getBoundingClientRect();
+      const cx = box.width / 2, cy = box.height / 2;
+      el.specimen.style.setProperty('--mx', cx + 'px');
+      el.specimen.style.setProperty('--my', cy + 'px');
+      el.torchCursor.style.left = cx + 'px';
+      el.torchCursor.style.top = cy + 'px';
+      el.specimen.classList.add('is-torch');
+    }
   }
 
   function disarm() {
@@ -599,8 +628,12 @@
       AUDIO.strike('clear');
       shuffleOrder();
       buildRail();          // 案卷顺序变了，左侧导航的提示文字要跟着重建
-      showScreen('screen-desk');
-      loadCase(0);
+      transitionTo('screen-desk', () => {
+        loadCase(0);
+        const desk = $('#screen-desk');
+        desk.classList.add('is-entering');
+        setTimeout(() => desk.classList.remove('is-entering'), 1000);
+      });
     });
     $('#btn-brief').addEventListener('click', () => openModal('modal-brief'));
     $('#btn-brief-close').addEventListener('click', () => closeModal('modal-brief'));
@@ -671,7 +704,7 @@
     $('#progress-fill').style.width = '0%';
     $('#case-counter').textContent = '壹 / 陆';
     buildRail();
-    showScreen('screen-intro');
+    transitionTo('screen-intro');
   }
 
   /* 启动 */
